@@ -1,0 +1,43 @@
+# IDE / Editor folders
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Java / Maven (Backend)
+backend/target/
+backend/.mvn/
+backend/*.jar
+backend/*.war
+
+# Node.js (Frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Python (AI Service)
+ai_service/venv/
+ai_service/__pycache__/
+ai_service/*.pyc
+ai_service/.env
+ai_service/instance/
+ai_service/.pytest_cache/
+ai_service/.coverage
+ai_service/htmlcov/
+
+# Local database volumes
+postgres_data/
+
+# OS Files
+.DS_Store
+Thumbs.db

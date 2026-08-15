@@ -1,0 +1,49 @@
+services:
+  # Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: smartcity-db
+    environment:
+      POSTGRES_DB: smartcity
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis Cache Service
+  redis:
+    image: redis:7-alpine
+    container_name: smartcity-redis
+    ports:
+      - "6379:6379"
+
+  # AI Microservice (Python FastAPI)
+  ai-service:
+    build:
+      context: ./ai_service
+    container_name: smartcity-ai
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+
+  # Backend Service (Spring Boot)
+  backend:
+    build:
+      context: ./backend
+    container_name: smartcity-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - redis
+      - ai-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/smartcity
+      - SMARTCITY_AI_SERVICE_URL=http://ai-service:8000
+
+volumes:
+  postgres_data:
